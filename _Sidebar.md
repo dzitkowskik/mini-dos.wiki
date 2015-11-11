@@ -1,5 +1,5 @@
-* [Introduction](https://github.com/dzitkowskik/mini-dos/wiki)
-* Phase 1
+* **[Introduction](https://github.com/dzitkowskik/mini-dos/wiki)**
+* **Phase 1**
 	* Architecture
 		* Master
 		* Nodes
@@ -17,7 +17,7 @@
 	* Technology
 		* Major Technical Assumptions
 		* Used technology
-* Phase 2
+* **Phase 2**
 	* Architecture
 		* Proxy
 		* Masters
