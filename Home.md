@@ -1,1 +1,3 @@
-Welcome to the mini-dos wiki!
+Our goal is to create distributed database focusing on **fault tolerance, ease of deployment and scalability**. All the data will be replicated in several nodes, improving the performance and protecting the availability of applications. The stack of technologies that we will use will reduce the cost of deployment. Furthermore, it will enable database scale up instantly and database scale out transparently.
+
+**Our project has 2 phases**. After we complete Phase 1, if there is enough time left, we will start working on Phase 2. If we do not have time for completing the second phase successfully, we will, at least, add a backup master node to the first phase.
