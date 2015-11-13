@@ -23,6 +23,8 @@
 			* [Team](#team)
 * **[Phase 2](#phase-2)**
 * **[Technical guides](#technical-guides)**
+	* [How to use Git and Github](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Git-&-Github)
+	* [How to use Docker](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Docker)
 * **[Team log](https://github.com/dzitkowskik/mini-dos/wiki/Team-log)**
 
 _ _ _
