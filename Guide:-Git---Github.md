@@ -1,5 +1,3 @@
-# Git instructions:
-
 Our github repository is: [https://github.com/dzitkowskik/mini-dos](https://github.com/dzitkowskik/mini-dos)
 
 0. Usually before using git you must set your username and email
