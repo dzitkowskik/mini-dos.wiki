@@ -40,4 +40,11 @@
 |			|	   b) Try to multiply master nodes to remove single point of failure - so many masters and many nodes. We use proxy to 			|
 |			|	      split traffic to different master nodes.																					|
 |05-11-2015	|	I created instruction how to use docker and elk stack for logging with samle java app in docker container to log sth 			|
-
+|06-11-2015	|	Half a day meeting with all group members with discussion about db consistency and tutorial about docker  			|
+|06-11-2015	|	Created first issues about documentation and travis 			|
+|07-11-2015	|	Integration with travis (building sample java application) with sample test passing for node and master (by David Miguel) 			|
+|09-11-2015	|	Ozan wrote first documentation +(with mine and David Miguel's comments) 			|
+|10-11-2015	|	Start working on Functional Specification (Issue #4) with MoSCoW method 			|
+|12-11-2015	|	David Miguel moved documentation to wiki on github (https://github.com/dzitkowskik/mini-dos/wiki)[https://github.com/dzitkowskik/mini-dos/wiki]			|
+|09-11-2015	|	We choosed Maven for build manager for our JAVA projects 			|
+|09-11-2015	|	Created more tasks to do for the project (#7 - #15) - we start implementing our project 			|
