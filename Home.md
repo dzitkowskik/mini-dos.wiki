@@ -24,6 +24,7 @@
 * **[Phase 2](#phase-2)**
 * **[Technical guides](#technical-guides)**
 * **[Team log](https://github.com/dzitkowskik/mini-dos/wiki/Team-log)**
+
 _ _ _
 
 # Introduction
