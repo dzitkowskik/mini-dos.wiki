@@ -25,6 +25,7 @@
 * **[Technical guides](#technical-guides)**
 	* [How to use Git and Github](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Git-&-Github)
 	* [How to use Docker](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Docker)
+	* [How to use SLF4j and Log4j](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-SLF4j-&-Log4j)
 * **[Team log](https://github.com/dzitkowskik/mini-dos/wiki/Team-log)**
 
 _ _ _
@@ -192,3 +193,4 @@ Masters will have additional tables and all masters will have to be registered i
 
 - [How to use Git and Github](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Git-&-Github)
 - [How to use Docker](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Docker)
+- [How to use SLF4j and Log4j](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-SLF4j-&-Log4j)
