@@ -79,3 +79,4 @@ Our github repository is: [https://github.com/dzitkowskik/mini-dos](https://gith
 
 	after that you must commit those changes and merge/rebase will be complete
 
+[+ Good Git cheat sheet](http://rogerdudler.github.io/git-guide/files/git_cheat_sheet.pdf)
