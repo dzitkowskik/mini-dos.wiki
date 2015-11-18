@@ -1,4 +1,4 @@
-----
+```java
 package pl.pw.mini.dos.connection;
 
 import java.util.HashMap;
@@ -283,4 +283,4 @@ public class TableDataRequest {
 public class TableDataResponse {
     public ErrorEnum error;
 }
-----
+```
