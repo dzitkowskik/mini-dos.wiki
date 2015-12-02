@@ -19,7 +19,8 @@
 	* [Technology](#technology)
 		* [Major Technical Assumptions](#major-technical-assumptions)
 		* [Used technology](#used-technology)
-			* [System](#system)
+			* [Environment](#environment)
+			* [Application](#application)
 			* [Team](#team)
 * **[Phase 2](#phase-2)**
 * **[Technical guides](#technical-guides)**
