@@ -19,8 +19,8 @@
 |		   	|	   6. What should be done and how when one node crashes?																		|
 |		   	|	   7. What proxy will we use to distribute requests to nodes?																	|
 |		   	|	   8. How we will monitor the state of our system?																				|
-|28-10-2015	|	I decided to use ELK stack for logging in our distributed system (ElasticSearch + LogStash + Kibana) (https://www.elastic.co/)	|
-|28-10-2015	|	I decided we will use Docker for easy deployment of our application and easier testing (https://www.docker.com/)				|
+|28-10-2015	|	Karol decided to use ELK stack for logging in our distributed system (ElasticSearch + LogStash + Kibana) (https://www.elastic.co/)	|
+|28-10-2015	|	Karol decided we will use Docker for easy deployment of our application and easier testing (https://www.docker.com/)				|
 |28-10-2015	|	Add integration between slack and git repository (we see commits as messages in slack communicator)								|
 |30-10-2015	|	Meeting with all group members in order to try answer above questions															|
 |30-10-2015	|	We decided to use SQLite as a base database for all nodes																		|
@@ -39,7 +39,7 @@
 |			|	      and with data register (where each row in db is located) in one table in master 											|
 |			|	   b) Try to multiply master nodes to remove single point of failure - so many masters and many nodes. We use proxy to 			|
 |			|	      split traffic to different master nodes.																					|
-|05-11-2015	|	I created instruction how to use docker and elk stack for logging with samle java app in docker container to log sth 			|
+|05-11-2015	|	Karol created instruction how to use docker and elk stack for logging with samle java app in docker container to log sth 			|
 |06-11-2015	|	Half a day meeting with all group members with discussion about db consistency and tutorial about docker  			|
 |06-11-2015	|	Created first issues about documentation and travis 			|
 |07-11-2015	|	Integration with travis (building sample java application) with sample test passing for node and master (by David Miguel) 			|
@@ -48,14 +48,14 @@
 |12-11-2015	|	David Miguel moved documentation to wiki on github (https://github.com/dzitkowskik/mini-dos/wiki)[https://github.com/dzitkowskik/mini-dos/wiki]			|
 |09-11-2015	|	We choosed Maven for build manager for our JAVA projects 			|
 |09-11-2015	|	Created more tasks to do for the project (#7 - #15) - we start implementing our project 	|		|14-11-2015     |       We choosed Java RMI for our communication middleware, and Dawid P. implemented simple communication example |
-|15-11-2015     |       I wrote a simple timetable of checkpoints and what we should achieve untill certain dates       |
+|15-11-2015     |       Karol wrote a simple timetable of checkpoints and what we should achieve untill certain dates       |
 |16-11-2015     |       We meet to establish interfaces between parts of our system using Java RMI (we started writing interfaces documentation - how we communicate... |
 |16-11-2015     |       Project structure was created with separate packages for node, master, client and communication |
 |16-11-2015     |       We also established git branch structure we will use (master + develop + <user_name>)           |
 |17-11-2015     |       We start using java 8 and start implementing client and master parts                            |
-|21-11-2015     |       I implemented simple client which can send string (sql query) do master server                  |
+|21-11-2015     |       Karol implemented simple client which can send string (sql query) do master server                  |
 |22-11-2015     |       We have working simple insert to one node, node can register, and request is passed to node     |
 |24-11-2015     |       We get a problem with communicating between different machines using Java RMI, processes in the same Machine can still connect and communicate  |
 |29-11-2015     |       We postponed next checkpoint to 04.12.2015 (most of things in master was implemented, while issues for node were not) also communication have still issues with connection between machines  |
-|02-12-2015     |       I implemented most of Ozan's issues instead of him. - implemented inserts in node with replication (without 2 phase commit yet), implemented simple create table, sql parsing (using jsqlparser) and then used Visitor Pattern to handle different sql types (CREATE, INSERT, SELECT, ...) differently also added SqLite and Configuration File |
+|02-12-2015     |       Karol implemented most of Ozan's issues instead of him. - implemented inserts in node with replication (without 2 phase commit yet), implemented simple create table, sql parsing (using jsqlparser) and then used Visitor Pattern to handle different sql types (CREATE, INSERT, SELECT, ...) differently also added SqLite and Configuration File |
 |02-12-2015     |       Many more issues created    |
