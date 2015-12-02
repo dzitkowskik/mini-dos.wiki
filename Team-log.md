@@ -47,4 +47,12 @@
 |10-11-2015	|	Start working on Functional Specification (Issue #4) with MoSCoW method 			|
 |12-11-2015	|	David Miguel moved documentation to wiki on github (https://github.com/dzitkowskik/mini-dos/wiki)[https://github.com/dzitkowskik/mini-dos/wiki]			|
 |09-11-2015	|	We choosed Maven for build manager for our JAVA projects 			|
-|09-11-2015	|	Created more tasks to do for the project (#7 - #15) - we start implementing our project 			|
+|09-11-2015	|	Created more tasks to do for the project (#7 - #15) - we start implementing our project 	|		|14-11-2015     |       We choosed Java RMI for our communication middleware, and Dawid P. implemented simple communication example |
+|15-11-2015     |       I wrote a simple timetable of checkpoints and what we should achieve untill certain dates       |
+|16-11-2015     |       We meet to establish interfaces between parts of our system using Java RMI (we started writing interfaces documentation - how we communicate... |
+|16-11-2015     |       Project structure was created with separate packages for node, master, client and communication |
+|16-11-2015     |       We also established git branch structure we will use (master + develop + <user_name>)           |
+|17-11-2015     |       We start using java 8 and start implementing client and master parts                            |
+|21-11-2015     |       I implemented simple client which can send string (sql query) do master server                  |
+|22-11-2015     |       We have working simple insert to one node, node can register, and request is passed to node     |
+|24-11-2015     |       We get a problem with communicating between different machines using Java RMI, processes in the same Machine can still connect and communicate  |
