@@ -147,26 +147,30 @@ A write operation following a read operation by the same process modifies the sa
 
 ### Used technology
 
-#### System
+#### Environment
 
-- Ubuntu 14.04
-	- http://www.ubuntu.com/
 - Virtual box
 	- https://www.virtualbox.org/
+- Ubuntu 14.04
+	- http://www.ubuntu.com/
 - Java 8
 	- https://www.java.com/
 - Docker
 	- https://www.docker.com/
-- SQLite
-	- https://www.sqlite.org/
 - ELK distributed logging (Elasticsearch, Logstash, Kibana) 
 	- https://www.elastic.co/
-- Atomix
-	- https://github.com/atomix/atomix/
 - Git
 	- https://git-scm.com/
 - Travis CI
 	- https://travis-ci.org/
+
+#### Application
+- Log4j
+	- http://logging.apache.org/log4j/2.x/
+- SQLite
+	- https://www.sqlite.org/
+- JSqlParser
+	- https://github.com/JSQLParser/JSqlParser/
 
 #### Team
 
