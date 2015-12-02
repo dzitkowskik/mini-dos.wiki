@@ -56,3 +56,6 @@
 |21-11-2015     |       I implemented simple client which can send string (sql query) do master server                  |
 |22-11-2015     |       We have working simple insert to one node, node can register, and request is passed to node     |
 |24-11-2015     |       We get a problem with communicating between different machines using Java RMI, processes in the same Machine can still connect and communicate  |
+|29-11-2015     |       We postponed next checkpoint to 04.12.2015 (most of things in master was implemented, while issues for node were not) also communication have still issues with connection between machines  |
+|02-12-2015     |       I implemented most of Ozan's issues instead of him. - implemented inserts in node with replication (without 2 phase commit yet), implemented simple create table, sql parsing (using jsqlparser) and then used Visitor Pattern to handle different sql types (CREATE, INSERT, SELECT, ...) differently also added SqLite and Configuration File |
+|02-12-2015     |       Many more issues created    |
