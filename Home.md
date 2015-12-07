@@ -23,7 +23,8 @@
 			* [Application](#application)
 			* [Team](#team)
 * **[Phase 2](#phase-2)**
-* **[Technical guides](#technical-guides)**
+* **[Functional requirements](#phase-2)**
+* **[Technical guides](https://github.com/dzitkowskik/mini-dos/wiki/Specification)**
 	* [How to use Git and Github](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Git-&-Github)
 	* [How to use Docker](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Docker)
 	* [How to use SLF4j and Log4j](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-SLF4j-&-Log4j)
