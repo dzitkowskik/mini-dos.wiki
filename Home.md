@@ -167,12 +167,14 @@ A write operation following a read operation by the same process modifies the sa
 	- https://travis-ci.org/
 
 #### Application
-- Log4j
-	- http://logging.apache.org/log4j/2.x/
-- SQLite
+- SLF4j (logger)
+	- http://www.slf4j.org/
+- SQLite (data base)
 	- https://www.sqlite.org/
-- JSqlParser
+- JSqlParser (parser)
 	- https://github.com/JSQLParser/JSqlParser/
+- DbUtils (JDBC utils)
+	- https://commons.apache.org/proper/commons-dbutils/
 
 #### Team
 
