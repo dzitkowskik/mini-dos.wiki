@@ -59,3 +59,13 @@
 |29-11-2015     |       We postponed next checkpoint to 04.12.2015 (most of things in master was implemented, while issues for node were not) also communication have still issues with connection between machines  |
 |02-12-2015     |       Karol implemented most of Ozan's issues instead of him. - implemented inserts in node with replication (without 2 phase commit yet), implemented simple create table, sql parsing (using jsqlparser) and then used Visitor Pattern to handle different sql types (CREATE, INSERT, SELECT, ...) differently also added SqLite and Configuration File |
 |02-12-2015     |       Many more issues created    |
+|06-12-2015     |       Ozan resigned from the project, his tasks where rescheduled for others    |
+|06-12-2015     |       I created functional specification using MoSCoW method    |
+|07-12-2015     |       We try to implement as much as we can. We implemented inserts with 2 phase commit, creation of the tables (in all nodes) as well as some basic tests, integrated with travis    |
+|08-12-2015     |       First code submit - we presented our progress to the teacher, we also discussed an approach for integration and component tests using docker containers and travis CI    |
+|09-12-2015     |       Both Davids start to implement Ozan's issues, we are solving selects from multiple nodes|
+|09-12-2015     |       Serializing ResultSet to send query result from node to node solved using DBUtils |
+|12-12-2015     |       David made a major progress in implementing Select queries in the system    |
+|12-12-2015     |       We agreed how to merge results from many nodes and perform select query on created memory db    |
+|14-12-2015     |       Yeah! We have a first integration test! https://travis-ci.org/dzitkowskik/mini-dos/builds/96647931 |
+|14-12-2015     |       Select query are implemented and scheduled for testing |
