@@ -5,7 +5,7 @@ Distributed database build on SQLite, which can execute SQL statements in persis
 This project will consist of three modules:
   * **Client:** simple console (example) application where end user can send SQL statements to be executed on our distributed database. Statements will be executed synchronously and result will be printed to the console.
   * **Master:** this program will also be visible as console application where administrator can execute commands on our distributed system, like kill node A. It is also an RMI server which contains interfaces for internal system communication. It will store metadata and schedule tasks from end users.
-  * **Node:* worker node which will execute tasks scheduled by master, and store actual data.
+  * **Node:** worker node which will execute tasks scheduled by master, and store actual data.
 
 # Functional specification
 
@@ -21,15 +21,15 @@ A single master system, but with multiple Nodes. With following features:
   * Provide nearly full SQL support, that can be handled by SQLite, without subqueries and altering:
 
     ```sql
-    SELECT a.id, COUNT(*) 
-    FROM a LEFT JOIN b 
-    ON a.ex_id = b.id 
-    WHERE a.x = b.y 
+    SELECT a.id, COUNT(*)
+    FROM a LEFT JOIN b
+    ON a.ex_id = b.id
+    WHERE a.x = b.y
     GROUP BY a.id;
     ```
     ```sql
-    UPDATE a 
-    SET value = 1 
+    UPDATE a
+    SET value = 1
     WHERE a.x = true;
     ```
     ```sql
@@ -37,12 +37,12 @@ A single master system, but with multiple Nodes. With following features:
     ```
     ```sql
     CREATE TABLE TEST(
-        ID   INT  PRIMARY KEY NOT NULL, 
+        ID   INT  PRIMARY KEY NOT NULL,
         NAME TEXT             NOT NULL
     );
     ```
     ```sql
-    INSERT INTO TEST 
+    INSERT INTO TEST
     VALUES(5, 'test');
     ```
 
@@ -59,7 +59,12 @@ A bunch of integration and system tests confirming the performance and reliabili
 
 ### Should have
 
-Additional features like:
+We should be able to add and remove nodes to/from working system, without breaking
+down the system nor destroying consistency of the data inside our DOS. Also many
+fault tollerance issues should be solved like: failing node, overloaded node or not responding node.
+This issues should be solved without loosing consistency of the data inside our system.
+
+We should also have some additional features like:
   * Support for subqueries in SELECT statements and support for ALTER TABLE statements
   * Dockerizing architecture - all components can be deployed as dockers.
   * Distributed logging architecture - using docker technology, logging in the system will be centralized using ELK design (ElasticSearch, LogStash, Kibana)
@@ -71,11 +76,29 @@ Additional features like:
     * Listing and killing nodes registered in master
     * Performing a backup
     * Printing system state (nodes, pending tasks, task history and so on)
+    
+Moreover we should have automated integration and component tests that can show
+availability and fault tolerance of our system. Some of them should be integrated
+with continuous integration service.
 
 ### Could have
 
-Architecture with multiple masters (not gonna happen)
+Architecture with multiple masters:
+  * We could have many nearly independent masters who can concurrently handle requests
+  from many clients, propagated to them through very fast proxy.
+  * High fault tolerance without any single point of failure - every single piece of
+  the system can fail without breaking down whole system and data consistency - only
+  slowdown of a system is possible.
+  * Scallability of number of masters as well as number of nodes nearly without limit.
+Installation system that allows in easy way to deploy, install and configure system
+on all operating systems that are able to run docker.
 
 ### Won't have
 
-Transactions!
+For sure in this project we won't implement any sort of transactions, nor T-SQL support.
+We also won't assure full SQL support especially if we consider nested subqueries.
+We also won't implement more sophisticated clients or client API's other than simple
+execute sql sended as text with result also as text. We won't also acheve very good
+performance because of the fact that a lot of data will be sent between nodes. So
+performance can be major drawback of our system. But because of high scallability this,
+can be partially solved by getting many nodes and many masters to work.
