@@ -65,7 +65,7 @@ When environment is ready, integration test runner run specify application insta
 There is Travis CI on Github and we use it. Picture below show how works continuous integration on our case.
 TODO: add diagram
 
-![](https://raw.githubusercontent.com/dzitkowskik/mini-dos/master/diagram-CI.png?raw=true)
+![](https://raw.githubusercontent.com/dzitkowskik/mini-dos/0125a5f870be31c5f56ed58be14801fa13415fdd/docs/img/diagram-CI.png)
 
 Travis build Docker image from Docker file. It get Ubuntu and install JDK 8 there. After that Travis run Maven, which builds application and run test. Maven plugin run JUnit and it run our integration test runner. In one test class we have tests for one environment type. So while testing, integration test runner can set up many different environment.
 Scope
