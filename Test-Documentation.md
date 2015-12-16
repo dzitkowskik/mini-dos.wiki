@@ -52,6 +52,8 @@ And basic testing class:
 >     }
 > }
 
+We also decided to use [Mockito](http://mockito.org/). It's basic library to mock.
+
 # Integration test
 We created integration test runner to setup integration test environment. It runs Docker's container per instance of application. It gives independent environment for each instance. We need that, because application instance works on database and on file and use network. 
 
@@ -59,6 +61,8 @@ When environment is ready, integration test runner run specify application insta
 # Continuous integration
 There is Travis CI on Github and we use it. Picture below show how works continuous integration on our case.
 TODO: add diagram
+
+![](https://raw.githubusercontent.com/dzitkowskik/mini-dos/master/diagram-CI.png?raw=true)
 
 Travis build Docker image from Docker file. It get Ubuntu and install JDK 8 there. After that Travis run Maven, which builds application and run test. Maven plugin run JUnit and it run our integration test runner. In one test class we have tests for one environment type. So while testing, integration test runner can set up many different environment.
 Scope
