@@ -75,6 +75,6 @@ For each of above points we will create few test - basic case and more advance, 
 # Presentation
 For presentation we will prepare few computers (more than one) with our application. We will run automatic tests to show basic functional. And then we want to show fault tolerance - for example reconnection on executing query or few computers crashed. The last test will be performance test when we run our application with big data to show how fast it is.
 # Plans
-We plan to use Cucumber.
+We plan to use [Cucumber](https://cucumber.io/).
  
-TODO: picture
+![](https://cucumber.io/images/front-page/feature.png)
