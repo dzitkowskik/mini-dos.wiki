@@ -64,12 +64,11 @@ Travis build Docker image from Docker file. It get Ubuntu and install JDK 8 ther
 Scope
 This project is base on communication. Method, which run on local machine is no difficult. That why we will create unit test with mocked communication just for communication functional and integration test without mock. 
 We will have functional test for:
-TODO: sublist
 + each of method from connection:
-* Client - 1 method
-* Master -> Node - 3 methods
-* Node -> Master - 6 methods
-* Node -> Node - 3 methods
+ * Client - 1 method
+ * Master -> Node - 3 methods
+ * Node -> Master - 6 methods
+ * Node -> Node - 3 methods
 + some local methods, if it needed
 
 For each of above points we will create few test - basic case and more advance, like fault tolerance test. This gives 26-78 tests. 
