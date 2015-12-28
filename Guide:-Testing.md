@@ -87,7 +87,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 @RunWith(MockitoJUnitRunner.class)
 public class MasterRegisterWithMockitoTest {
     private Master master;
-    @MockitoAnnotations.Mock
+    @Mock
     private MasterNodeInterface node;
 
     @org.junit.Before
