@@ -104,4 +104,94 @@ public class MasterRegisterWithMockitoTest {
 ```
 
 # Integration Testing
-TODO
+First read: [Our test docs](https://github.com/dzitkowskik/mini-dos/wiki/Test-Documentation).
+## DockerRunner
+You should remember that we run each of instance of application in Docker's containers. 
+
+We have class for that:
+```java
+DockerRunner dockerRunner = DockerRunner.getInstance();
+```
+Yes, it is singleton. That class is responsible for running Docker's containers, configure them network, running methods inside containers and pass params to them. For example, run default Master (main method):
+```java
+dockerRunner.runMasterInDocker("Master");
+TestsHelper.Sleep(5);
+```
+Param "Master" will be write on begin of each line of logs. That's useful for few Nodes:
+```java
+DockerThread thread2 = dockerRunner.runNodeInDocker("Node #1");
+DockerThread thread3 = dockerRunner.runNodeInDocker("Node #2");
+```
+Run*InDocker() returns instance of DockerThread class. Benefits:
+ - we can check exit value (that can fail test in 'main thread', when test fail in Docker's container):
+```java
+assertEquals(137, thread2.exitVal);
+```
+ - we can wait for thread end:
+```java
+thread3.join();
+```
+ - we can wait and kill all threads and clean up Docker's containers (manually stop and remove needed - DockerRunner does that):
+```java
+dockerRunner.waitForThreads();
+dockerRunner.stopThreads();   // clean up
+```
+### Network is automatically testing
+DockerRunner calculate next IP for next container. Because it could be unstable, there is automatically testing for that:
+```java
+Client: INFO  (TestsHelper.java:87) TestIp passed. (172.17.0.18 == 172.17.0.18)   // logs
+```
+
+## Run custom test
+Let's back to DockerRunner:
+```java
+DockerRunner dockerRunner = DockerRunner.getInstance();
+// run test on Client side
+DockerThread clientThread = dockerRunner.runTestInDocker
+        (ClientMasterSimpleITest.class, "testBasicCommunication_Client", null, "Client");
+```
+That run Docker's container and inside it run method _testBasicCommunication_Client_ from _ClientMasterSimpleITest_ class. That could be:
+```java
+public void testBasicCommunication_Client(String[] args) throws Exception {
+        logger.info("Client started");
+
+        // DockerRunner give network configuration as command line params on default
+        // Here we just read it and use to start Client
+        Client client = new Client(getMasterIpFromParams(args),
+                getMasterPortFromParams(args), getMyIpFromParams(args));
+
+        // if Master is not null (this rather means everything ok)
+        assertNotNull(client.master);
+
+        // so we communicated, that's it, finish
+        client.stopClient();
+        logger.info("Client stopped.");
+    }
+```
+Like we have in comment: DockerRunner pass network configuration by command line params. getMasterIpFromParams(args), getMasterPortFromParams(args) and getMyIpFromParams(args) get that configuration from args.
+
+You can pass another information to that method. First three params are network configuration, next will be yours.
+
+## Good practice
+### Naming and path
+#### **Assumptions**
+**Unit test** - ./mini-dos/tests/pl/pw/.../*Test.java
+
+**Integration** - ./mini-dos/integrationTests/pl/pw/.../*ITest.java
+
+#### **Proposal**
+When you want to test Client with communication with Master:
+> testCommunicationSetUp and testCommunication_Client method in ClientMasterSimpleITest class
+
+When you want to test Master with communication with Client with fault-tolerant:
+> testCommunication{{shortNameOfScenario}}SetUp and testCommunication{{shortNameOfScenario}}_Master method in MasterClientFaultTolerantITest class
+
+
+### Clean Up
+That will kill all running threads with running Docker's containers and will remove that containers from memory/disk, after finished each of test in that test class.
+```java
+@After
+public void tearDown() throws Exception {
+    DockerRunner.getInstance().stopThreads();
+}
+```
