@@ -150,7 +150,7 @@ DockerRunner dockerRunner = DockerRunner.getInstance();
 DockerThread clientThread = dockerRunner.runTestInDocker
         (ClientMasterSimpleITest.class, "testBasicCommunication_Client", null, "Client");
 ```
-That run Docker's container and inside it run method _testBasicCommunication_Client_ from _ClientMasterSimpleITest_ class. That could be:
+Last params "Client" works same way like before "Master" - will be at begining of each line which that thread print. That code run Docker's container and inside it run method _testBasicCommunication_Client_ from _ClientMasterSimpleITest_ class. That could be:
 ```java
 public void testBasicCommunication_Client(String[] args) throws Exception {
         logger.info("Client started");
