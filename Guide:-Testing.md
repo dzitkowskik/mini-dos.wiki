@@ -195,3 +195,12 @@ public void tearDown() throws Exception {
     DockerRunner.getInstance().stopThreads();
 }
 ```
+
+# Run Integration Tests on your computer
+
+Setup should be easy:
+- Install Docker in 1.8.2 version.
+- Change project path in _String path_ in _pl.pw.edu.mini.dos.DockerStuff.DockerRunner_ class (that dir, which has _src_ dir)
+- Check if is correct path to Maven repository in _String mvnRepoPath_ (line 49) in _pl.pw.edu.mini.dos.DockerStuff.DockerRunner_ class. Default is _/home/asd/.m2/repository/_.
+Run in project dir _mvn integration-test_ or run that from InteliJ.
+That's it!
