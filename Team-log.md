@@ -69,3 +69,21 @@
 |12-12-2015     |       We agreed how to merge results from many nodes and perform select query on created memory db    |
 |14-12-2015     |       Yeah! We have a first integration test! https://travis-ci.org/dzitkowskik/mini-dos/builds/96647931 |
 |14-12-2015     |       Select query are implemented and scheduled for testing |
+|15-12-2015     |       Joins are working in selects - we can also choose which columns to get |
+|15-12-2015     |       Created first version of TEST documentation, we agreed that we need some tests tutorial  |
+|16-12-2015     |       We decided to use mockito http://mockito.org/ + add test documentation to wiki  |
+|17-12-2015     |       Guide for testing appears  https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Testing |
+|18-12-2015     |       Created more issues for holidays + summing up what we did and what has to be done      |
+|29-12-2015     |       We come back to work after break  - new tests appear using dockers     |
+|29-12-2015     |       Karol does overall checkout of system features and issue some bugs          |
+|04-01-2015     |       More issues created for BUGS and alter statements    |
+|05-01-2015     |       David fixed issued bugs, we can keep working   + more issues appear    |
+|07-01-2015     |       Added guide how setup ITest. https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Testing  |
+|11-01-2015     |       The meeting on 12-01 cancelled, we decided we will do everything we can until 18th   |
+|12-01-2015     |       Closing node failure issues and issues about alter/create, delete, drop statements     |
+|12-01-2015     |       Found tc: http://stackoverflow.com/a/615757 which will help us to simulate packet delay and loss for UDP and TCP on Linux to measure the performance of an application. |
+|13-01-2015     |       Replication in case of node crash and node recovery done    |
+
+
+
+
