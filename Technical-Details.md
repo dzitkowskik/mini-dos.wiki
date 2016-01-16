@@ -1,4 +1,3 @@
-# Technical details
 ## Statements
 
 SELECT process looks like that:     
