@@ -76,7 +76,7 @@ We should also have some additional features like:
     * Listing and killing nodes registered in master
     * Performing a backup
     * Printing system state (nodes, pending tasks, task history and so on)
-    
+
 Moreover we should have automated integration and component tests that can show
 availability and fault tolerance of our system. Some of them should be integrated
 with continuous integration service.
@@ -89,7 +89,7 @@ Architecture with multiple masters:
   * High fault tolerance without any single point of failure - every single piece of
   the system can fail without breaking down whole system and data consistency - only
   slowdown of a system is possible.
-  * Scallability of number of masters as well as number of nodes nearly without limit.
+  * Scallability of number of masters as well as number of nodes nearly without limit.   
 Installation system that allows in easy way to deploy, install and configure system
 on all operating systems that are able to run docker.
 
