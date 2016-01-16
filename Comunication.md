@@ -42,8 +42,13 @@ public class Services {
 // Used for sending query results between parts of the system
 public class SerializableResultSet implements Serializable {
     List<String> columnsTypes;
+    List<String> columnsNames;
     List<Object[]> data;
-    // ...
+}
+
+// Used to store data for a record
+public class Record implements Serializable {
+    HashMap<String, String> map;
 }
 ```
 
@@ -89,7 +94,7 @@ on selected node.
 /**
  * Master to Node communication interface
  */
- public interface MasterNodeInterface extends Remote {
+public interface MasterNodeInterface extends Remote {
      /**
       * Execute SQL query on RegisteredNode as a Master.
       *
@@ -116,16 +121,39 @@ on selected node.
       */
      CheckStatusResponse checkStatus(CheckStatusRequest checkStatusRequest)
              throws RemoteException;
+
+      /**
+      * Send a request to kill the node.
+      *
+      * @param killNodeRequest -
+      * @return status
+      */
+      KillNodeResponse killNode(KillNodeRequest killNodeRequest)
+            throws RemoteException;
+
+      /**
+      * Send a request to replicate the given rows of tables in a given node.
+      *
+      * @param replicateDataRequest -
+      * @return status
+      * @throws RemoteException
+      */
+      ReplicateDataResponse replicateData(ReplicateDataRequest replicateDataRequest)
+            throws RemoteException;
+
+      /**
+      * Send a request to a node to delete all the data it has.
+      *
+      * @param resetDataRequest -
+      * @throws RemoteException
+      * @ status
+      */
+      ResetDataResponse resetData(ResetDataRequest resetDataRequest)
+            throws RemoteException;
 }
 
-public class ExecuteSQLOnNodeRequest implements Serializable {
-    String sql;
-    Long taskId;
-}
-
-public class ExecuteSQLOnNodeResponse implements Serializable {
-    String result;
-    ErrorEnum error;
+// Request about status of the node
+public class CheckStatusRequest implements Serializable {
 }
 
 // List of create stataments of all the tables
@@ -138,15 +166,53 @@ public class ExecuteCreateTablesResponse implements Serializable {
     ErrorEnum error;
 }
 
-// Request about status of the node
-public class CheckStatusRequest implements Serializable {
-}
-
 // Information about status of the node
 public class CheckStatusResponse implements Serializable {
     double loadAverage;
     long dbSize;
     long memory;
+}
+
+public class ExecuteSQLOnNodeRequest implements Serializable {
+    String sql;
+    Long taskId;
+}
+
+public class ExecuteSQLOnNodeResponse implements Serializable {
+    String result;
+    ErrorEnum error;
+}
+
+public class KillNodeRequest implements Serializable {
+}
+
+public class KillNodeResponse implements Serializable {
+}
+
+public class ReplicateDataRequest implements Serializable {
+    Long taskId;
+    /**
+     * Nodes which have the data. Table -> nodes.
+     */
+    Map<String, List<NodeNodeInterface>> tableNodes;
+    /**
+     * Table -> list of rowsIDs.
+     */
+    Map<String, List<Long>> tablesRows;
+    List<String> createTableStatements;
+}
+
+public class ReplicateDataResponse implements Serializable {
+    ErrorEnum error;
+}
+
+public class ResetDataRequest implements Serializable {
+    List<String> tables;
+    List<String> createTableStatements;
+}
+
+public class ResetDataResponse implements Serializable {
+    ErrorEnum error;
 }
 ```
 
@@ -207,25 +273,26 @@ metadata, so this interface provides some access to it through special API.
       */
      DeleteMetadataResponse deleteMetadata(DeleteMetadataRequest deleteMetadataRequest)
              throws RemoteException;
-     /**
-      * Request for metadata to manage tables.
-      * @param createMetadataRequest
+
+      /**
+      * Request for metadata to manage tables. - it is used for create table,
+      * as well as create index, alter table and similar statements
+      * @param tableMetadataRequest
       * Information which metadata needs.
       * @return
       * Received metadata.
       */
-     CreateMetadataResponse createMetadata(CreateMetadataRequest createMetadataRequest)
+      TableMetadataResponse tableMetadata(TableMetadataRequest tableMetadataRequest)
              throws RemoteException;
 }
 
-// Try to register in the system
-public class RegisterRequest implements Serializable {
-    MasterNodeInterface nodeInterface;
+public class DeleteMetadataRequest implements Serializable {
+    String table;
 }
 
-// Is register successful
-public class RegisterResponse implements Serializable {
-    public ErrorEnum error;
+public class DeleteMetadataResponse implements Serializable {
+    List<NodeNodeInterface> nodes;
+    ErrorEnum error;
 }
 
 // Node asks for metadata for insertion to a table
@@ -242,6 +309,16 @@ public class InsertMetadataResponse implements Serializable {
     ErrorEnum error;
 }
 
+// Try to register in the system
+public class RegisterRequest implements Serializable {
+    MasterNodeInterface nodeInterface;
+}
+
+// Is register successful
+public class RegisterResponse implements Serializable {
+    public ErrorEnum error;
+}
+
 // Node asks master for metadata about those tables
 public class SelectMetadataRequest implements Serializable {
     List<String> tables;
@@ -249,39 +326,26 @@ public class SelectMetadataRequest implements Serializable {
 
 // Metadata about requested tables
 public class SelectMetadataResponse implements Serializable {
-    List<NodeNodeInterface> nodes;
+    Map<String, List<NodeNodeInterface>> tableNodes; // Table -> nodes
     List<String> createTableStatements;
     ErrorEnum error;
 }
 
-public class UpdateMetadataRequest implements Serializable {
-    int rowId;
+public class TableMetadataRequest implements Serializable {
     String table;
+    String tableStatement;
+}
+
+public class TableMetadataResponse implements Serializable {
+    List<NodeNodeInterface> nodes;
+    ErrorEnum error;
+}
+
+public class UpdateMetadataRequest implements Serializable {
+    List<String> tables;
 }
 
 public class UpdateMetadataResponse implements Serializable {
-    String[] nodes;
-    ErrorEnum error;
-}
-
-public class DeleteMetadataRequest implements Serializable {
-    int rowId;
-    String table;
-}
-
-public class DeleteMetadataResponse implements Serializable {
-    String[] nodes;
-    ErrorEnum error;
-}
-
-// Get matadata needed to create that table
-public class CreateMetadataRequest implements Serializable {
-    String table;
-    String createStatement;
-}
-
-// Metadata about table creation
-public class CreateMetadataResponse implements Serializable {
     List<NodeNodeInterface> nodes;
     ErrorEnum error;
 }
