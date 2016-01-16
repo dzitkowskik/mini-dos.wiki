@@ -176,8 +176,6 @@ A write operation following a read operation by the same process modifies the sa
 	- https://www.sqlite.org/
 - JSqlParser (parser)
 	- https://github.com/JSQLParser/JSqlParser/
-- DbUtils (JDBC utils)
-	- https://commons.apache.org/proper/commons-dbutils/
 
 #### Team
 
