@@ -1,18 +1,21 @@
 # Technical details
 ## Statements
 
-Simplified SELECT process looks like that:
-  1. Get create table statements from master for needed tables
-  2. Create them in in memory database
-  3. Execute selects (`select * from table`) in all nodes pointed by master (these which contain that data) for all needed tables
-  4. Serialize ResultSets and send it to coordinating node 
-  5. Coordinating node inserts (unserialized data) to created tables in in memory db performing distinct on our internal id
-  6. Perform sql query (our `SELECT from client`) on in memory db, then return result
-* Create table/index, alter, drop statements
-  1. Get all available nodes that are registered and active
-    - also send query to master - master should save it
-  2. Using 2 phase commit try to execute statement in every node
-  3. If everything is ok, commit   
+Simplified SELECT process looks like that:     
+
+1. Coordinator node gets the select request.     
+2. It parses the select query to get the involved tables.     
+3. It sends a resquest to master to get create table statements of the tables and the nodes which have them.     
+4. It creates the tables in in-memory database.     
+5. For each table:   
+  1. It orders all nodes pointed by master to execute `SELECT * FROM <table>`.     
+  2. The resulting ResultSet is serialized and sent to coordinator node.     
+  3. For each ResultSet received, its data is imported (unserialized data) to a temporal table `tableName_vx` where `x` is the version.     
+  4. All the versions of each table are merged into a table `tableName_tmp`.     
+  5. The latest versions of each row are inserted into `tableName`. 
+6. Perform sql query (SELECT from client) on in memory db.     
+7. Close in-memory db.     
+8. Return results.     
    
 Here when new node is registered master sends to him all saved statements   
 to execute, and only if it succeeds it is made active     
