@@ -23,12 +23,15 @@
 			* [Application](#application)
 			* [Team](#team)
 * **[Phase 2](#phase-2)**
-* **[Functional requirements](https://github.com/dzitkowskik/mini-dos/wiki/Specification)**
+* **[Specification](https://github.com/dzitkowskik/mini-dos/wiki/Specification)**
 * **[Technical guides](#technical-guides)**
 	* [How to use Git and Github](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Git-&-Github)
 	* [How to use Docker](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Docker)
 	* [How to use SLF4j and Log4j](https://github.com/dzitkowskik/mini-dos/wiki/Guide:-SLF4j-&-Log4j)
+	* [Testing](https://github.com/dzitkowskik/mini-dos/wiki/Guide:Testing)
 * **[Team log](https://github.com/dzitkowskik/mini-dos/wiki/Team-log)**
+* **[Technical details](https://github.com/dzitkowskik/mini-dos/wiki/Technical-Details)**
+* **[Interfaces](https://github.com/dzitkowskik/mini-dos/wiki/Communication)**
 
 _ _ _
 
@@ -85,7 +88,7 @@ Our distributed operating system supports all the SQL set except subqueries. The
 An example of supported query:
 
 ```sql
-SELECT ID, SUM(money) 
+SELECT ID, SUM(money)
 FROM A LEFT JOIN B ON A.externalId = B.Id
 WHERE A.time > '12-12-2015' AND B.sth > 3;
 ```
@@ -143,7 +146,7 @@ A write operation following a read operation by the same process modifies the sa
 ### Major Technical Assumptions
 
 - We have a big server room with many machines
-- We have 1 gigabit internet between nods 
+- We have 1 gigabit internet between nods
 - We have Docker installed in our servers.
 - We have a lot of RAM on our servers
 
@@ -159,7 +162,7 @@ A write operation following a read operation by the same process modifies the sa
 	- https://www.java.com/
 - Docker
 	- https://www.docker.com/
-- ELK distributed logging (Elasticsearch, Logstash, Kibana) 
+- ELK distributed logging (Elasticsearch, Logstash, Kibana)
 	- https://www.elastic.co/
 - Git
 	- https://git-scm.com/
