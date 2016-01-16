@@ -31,7 +31,7 @@
 	* [Testing](https://github.com/dzitkowskik/mini-dos/wiki/Guide:Testing)
 * **[Team log](https://github.com/dzitkowskik/mini-dos/wiki/Team-log)**
 * **[Technical details](https://github.com/dzitkowskik/mini-dos/wiki/Technical-Details)**
-* **[Interfaces](https://github.com/dzitkowskik/mini-dos/wiki/Communication)**
+* **[Interfaces](https://github.com/dzitkowskik/mini-dos/wiki/Comunication)**
 
 _ _ _
 
