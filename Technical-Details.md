@@ -23,8 +23,6 @@ to execute, and only if it succeeds it is made active
    
 ## Node recovery in scope of replication implementation
 
-UPDATE:
-
 1. Master in pinging nodes every `spanPingingTime` milliseconds.
 2. When master cannot ping a node `REMOTE_EXCEPTION` or the node doesn't answer in time (`timeout` milliseconds) `TIMEOUT_EXPIRED`:
   1. Master marks that node has down. That means that node won't be used in any operation. But if it was needed in some operation, the node is mark as `needToUpdate`, because new tables could have been created during down time. Master keeps pinging.
