@@ -83,7 +83,7 @@ The architecture works as follows:
 
 ## SQL queries
 
-Our distributed operating system supports all the SQL set except subqueries. The queries are parsed in slaves nodes and finally handled by SQLite.
+Our distributed operating system supports all the SQL set except subqueries. The queries are parsed in slaves nodes and finally handled by SQLite. IMPORTANT: `row_id` and `version` are not allowed as colum names!
 
 An example of supported query:
 
