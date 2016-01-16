@@ -59,3 +59,31 @@
 |29-11-2015     |       We postponed next checkpoint to 04.12.2015 (most of things in master was implemented, while issues for node were not) also communication have still issues with connection between machines  |
 |02-12-2015     |       Karol implemented most of Ozan's issues instead of him. - implemented inserts in node with replication (without 2 phase commit yet), implemented simple create table, sql parsing (using jsqlparser) and then used Visitor Pattern to handle different sql types (CREATE, INSERT, SELECT, ...) differently also added SqLite and Configuration File |
 |02-12-2015     |       Many more issues created    |
+|06-12-2015     |       Ozan resigned from the project, his tasks where rescheduled for others    |
+|06-12-2015     |       I created functional specification using MoSCoW method    |
+|07-12-2015     |       We try to implement as much as we can. We implemented inserts with 2 phase commit, creation of the tables (in all nodes) as well as some basic tests, integrated with travis    |
+|08-12-2015     |       First code submit - we presented our progress to the teacher, we also discussed an approach for integration and component tests using docker containers and travis CI    |
+|09-12-2015     |       Both Davids start to implement Ozan's issues, we are solving selects from multiple nodes|
+|09-12-2015     |       Serializing ResultSet to send query result from node to node solved using DBUtils |
+|12-12-2015     |       David made a major progress in implementing Select queries in the system    |
+|12-12-2015     |       We agreed how to merge results from many nodes and perform select query on created memory db    |
+|14-12-2015     |       Yeah! We have a first integration test! https://travis-ci.org/dzitkowskik/mini-dos/builds/96647931 |
+|14-12-2015     |       Select query are implemented and scheduled for testing |
+|15-12-2015     |       Joins are working in selects - we can also choose which columns to get |
+|15-12-2015     |       Created first version of TEST documentation, we agreed that we need some tests tutorial  |
+|16-12-2015     |       We decided to use mockito http://mockito.org/ + add test documentation to wiki  |
+|17-12-2015     |       Guide for testing appears  https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Testing |
+|18-12-2015     |       Created more issues for holidays + summing up what we did and what has to be done      |
+|29-12-2015     |       We come back to work after break  - new tests appear using dockers     |
+|29-12-2015     |       Karol does overall checkout of system features and issue some bugs          |
+|04-01-2016     |       More issues created for BUGS and alter statements    |
+|05-01-2016     |       David fixed issued bugs, we can keep working   + more issues appear    |
+|07-01-2016     |       Added guide how setup ITest. https://github.com/dzitkowskik/mini-dos/wiki/Guide:-Testing  |
+|11-01-2016     |       The meeting on 12-01 cancelled, we decided we will do everything we can until 18th   |
+|12-01-2016     |       Closing node failure issues and issues about alter/create, delete, drop statements     |
+|12-01-2016     |       Found tc: http://stackoverflow.com/a/615757 which will help us to simulate packet delay and loss for UDP and TCP on Linux to measure the performance of an application. |
+|13-01-2016     |       Replication in case of node crash and node recovery done    |
+
+
+
+
