@@ -1,7 +1,7 @@
 # Technical details
 ## Statements
 
-Simplified SELECT process looks like that:     
+SELECT process looks like that:     
 
 1. Coordinator node gets the select request.     
 2. It parses the select query to get the involved tables.     
@@ -21,7 +21,7 @@ Here when new node is registered master sends to him all saved statements
 to execute, and only if it succeeds it is made active     
    
    
-## Node recovery in scope of replication implementation
+## Node crash and recovery in scope of replication implementation
 
 1. Master in pinging nodes every `spanPingingTime` milliseconds.
 2. When master cannot ping a node `REMOTE_EXCEPTION` or the node doesn't answer in time (`timeout` milliseconds) `TIMEOUT_EXPIRED`:
