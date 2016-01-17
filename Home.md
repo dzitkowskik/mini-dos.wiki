@@ -174,8 +174,14 @@ A write operation following a read operation by the same process modifies the sa
 	- http://www.slf4j.org/
 - SQLite (data base)
 	- https://www.sqlite.org/
+- SQLite JDBC Driver
+	- https://github.com/xerial/sqlite-jdbc
 - JSqlParser (parser)
 	- https://github.com/JSQLParser/JSqlParser/
+- JUnit 4
+	- http://junit.org/
+- Mokito
+	- http://mockito.org/
 
 #### Team
 
