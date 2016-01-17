@@ -34,3 +34,14 @@ to execute, and only if it succeeds it is made active
     + Deletes all records of node from in-memory db of master.
     + Chooses a new node where to replicate the data node had to maintain the `replicationFactor`. This node collects the data and stores it.
     + Replication task finished :)
+
+## Master backup
+1. When you enter `b` in master, a backup is created. It contains three files:
+   * `backup_imdb.db`: in-memory master database backup.
+   * `backup_nodes.db`: registered nodes backup.
+   * `backup_tasks.db`: tasks backup.
+2. When you enter `r` in master, a backup is restored (the three files must be in the root directory of the project):
+   * `backup_imdb.db`  is restored.
+   * `backup_nodes.db`  is restored.
+   * `backup_tasks.db`  is restored.
+   * For each registered node, master call `updateMaster()` to update the new master interface in nodes.
