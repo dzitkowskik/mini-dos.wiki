@@ -45,3 +45,12 @@ to execute, and only if it succeeds it is made active
    * `backup_nodes.db`  is restored.
    * `backup_tasks.db`  is restored.
    * For each registered node, master call `updateMaster()` to update the new master interface in nodes.
+
+## Task handling
+1. Master get an `ExecuteSQLRequest`.
+2. It creates a new task assigned to a coordinator node.
+3. If the task is completed without errors, results are sent to client.
+4. If the task fails due to an user error (like an illegal sql query), the error is sent to client.
+5.  If the task fails due to system errors (like a node crash), master tries to run the sql query again:
+   * A new task is created assigned to a new coordinator node. 
+6. If the task fails again and the number of retry attempts is greater than `maxTaskRetryAttempts`, master gives up and sends the error to client.
